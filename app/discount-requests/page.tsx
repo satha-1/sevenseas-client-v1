@@ -292,12 +292,14 @@ export default function DiscountRequestsPage() {
     }
 
     const shouldShowAgreementButton = (request: DiscountRequest) => {
-        console.log("request" , request);
-        
-      
-        if (request.status === 'Rejected' && request.paymentType === 'customPlan' && request.agreementId.status === "Waiting" ) {
+        // Only show if agreementId exists and has a status of Waiting when paymentType is customPlan
+        const agreement = (request as any).agreementId
+        const agreementStatus = (agreement && typeof agreement === 'object') ? agreement.status : null
+
+        if (request.status === 'Rejected' && request.paymentType === 'customPlan' && agreementStatus === 'Waiting') {
             return true
         }
+
         return false
     }
 
@@ -326,10 +328,10 @@ export default function DiscountRequestsPage() {
                 <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2">
                     <div className="flex-1 min-w-0">
                         <CardTitle className="text-lg leading-tight">
-                            {request.siteId.name} - Lot Agreement
+                            {(request.siteId?.name || (typeof request.siteId === 'string' ? request.siteId : 'Unknown Site'))} - Lot Agreement
                         </CardTitle>
                         <p className="text-sm text-gray-600 mt-1 break-words">
-                            Buyer: {request.buyerId.fullName} ({request.buyerId.email})
+                            Buyer: {request.buyerId?.fullName || (request as any).buyerName || 'Unknown Buyer'} ({request.buyerId?.email || 'N/A'})
                         </p>
                         <p className="text-sm text-gray-600 mt-1 break-words">
                             Agreement: {formatAgreementIdentifier((request as any).agreementId)}
