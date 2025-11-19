@@ -56,12 +56,10 @@ useFirstLoginRedirect();
               <h1 className="text-xl font-bold">SevenSeas Lands</h1>
             </div>
             <div className="flex w-full justify-end items-center gap-8">
-              <Button variant="outline" size="icon" className="relative bg-transparent">
+              {/* <Button variant="outline" size="icon" className="relative bg-transparent">
                 <Bell className="h-5 w-5" />
-                <span className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-[10px] text-primary-foreground">
-                  3
-                </span>
-              </Button>
+               
+              </Button> */}
               <UserNav />
             </div>
           </div>

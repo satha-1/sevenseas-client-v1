@@ -147,12 +147,12 @@ export function AdministrativeDashboard() {
           subtitle="Inflow - Outflow"
           icon={TrendingUp}
         />
-        <MetricCard
+        {/* <MetricCard
           title="Development Expenses"
           value={formatCurrency(financial.developmentExpenses?.totalReserved)}
           subtitle="Reserved Budget"
           icon={Target}
-        />
+        /> */}
         <MetricCard
           title="Active Projects"
           value={executive?.projectStatus?.active || 0}
@@ -190,7 +190,7 @@ export function AdministrativeDashboard() {
       </Card>
 
       {/* Discounts */}
-      <Card>
+      {/* <Card>
         <CardHeader>
           <CardTitle>Discount Overview</CardTitle>
           <CardDescription>Marketing discount utilization summary</CardDescription>
@@ -217,7 +217,7 @@ export function AdministrativeDashboard() {
             </div>
           </div>
         </CardContent>
-      </Card>
+      </Card> */}
     </div>
   )
 }
